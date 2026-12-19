@@ -1,8 +1,8 @@
 # CS26B Paint Project
 
-**Name:**
+**Name: Wania Haider**
 
-**Roll Number:**
+**Roll Number: BSCS26046**
 
 **Deadline:** 16 December 2026
 
