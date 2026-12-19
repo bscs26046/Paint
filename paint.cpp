@@ -100,7 +100,7 @@ int main() {
      c = 700;
     while (r < 600) {
         c = 700;
-        while (c < 701) {
+        while (c < 702) {
             img.pic[r][c][0] = 128;
             img.pic[r][c][1] = 128;
             img.pic[r][c][2] = 128;
@@ -137,7 +137,31 @@ int main() {
     while (r < 80) {
         c = 710;
         while (c < 740) {
+            img.pic[r][c][0] = 0;
+            img.pic[r][c][1] = 0;
+            img.pic[r][c][2] = 255;
+            c++;
+        }
+        r++;
+    }
+    r = 90;
+    c = 710;
+    while (r < 120) {
+        c = 710;
+        while (c < 740) {
             img.pic[r][c][0] = 255;
+            img.pic[r][c][1] = 165;
+            img.pic[r][c][2] = 0;
+            c++;
+        }
+        r++;
+    }
+    r = 90;
+    c = 755;
+    while (r < 120) {
+        c = 755;
+        while (c < 785) {
+            img.pic[r][c][0] = 0;
             img.pic[r][c][1] = 255;
             img.pic[r][c][2] = 0;
             c++;
@@ -184,6 +208,11 @@ int main() {
             if ((pos.x <= 740 and pos.x >= 710) and (pos.y <= 120 and pos.y >= 90)) {
                 color.r = 255;
                 color.g = 165;
+                color.b = 0;
+            }
+            if ((pos.x <= 785 and pos.x >= 755) and (pos.y <= 120 and pos.y >= 90)) {
+                color.r = 0;
+                color.g = 255;
                 color.b = 0;
             }
         }
