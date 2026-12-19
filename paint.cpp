@@ -69,6 +69,55 @@ void loadbmp(Picture& img,char arr[]) {
     in.close();
 
 }
+void tint(Picture&img,unsigned char red, unsigned char g, unsigned char b) {
+    int r = 0;
+    int c = 0;
+    while (r < 600) {
+        c = 0;
+        while (c < 700) {
+            int R = img.pic[r][c][0] + red;
+            int G = img.pic[r][c][1] + g;
+            int B = img.pic[r][c][2] + b;
+            if (R > 255)
+                R = 255;
+            if (G > 255)
+                G = 255;
+            if (B > 255)
+                B = 255;
+            img.pic[r][c][0] = R;
+            img.pic[r][c][1] = G;
+            img.pic[r][c][2] = B;
+            c++;
+        }
+        r++;
+    }
+}
+void gray(Picture& img) {
+    int gray;
+    int red;
+    int blue;
+    int green;
+    int r = 0;
+    int c = 0;
+    while (r < 600) {
+        c = 0;
+        while (c < 700) {
+            red = img.pic[r][c][0];
+            green = img.pic[r][c][1];
+            blue = img.pic[r][c][2];
+            gray = (red + green + blue) / 3;
+            if (gray > 255) {
+                gray = 255;
+            }
+            img.pic[r][c][0] = gray;
+            img.pic[r][c][1] = gray;
+            img.pic[r][c][2] = gray;
+            c++;
+        }
+        r++;
+    }
+
+}
 int main() {
     img.W = 800;
     img.H = 600;
@@ -168,12 +217,62 @@ int main() {
         }
         r++;
     }
-    cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
-    cout << "Press 'B' to add a bmp file";
-    cin >> bmp;
+    r = 135;
+    c = 710;
+    while (r < 165) {
+        c = 710;
+        while (c < 740) {
+            img.pic[r][c][0] = 0;
+            img.pic[r][c][1] = 255;
+            img.pic[r][c][2] = 0;
+            c++;
+        }
+        r++;
+    }
+    r = 135;
+    c = 755;
+    while (r < 165) {
+        c = 755;
+        while (c < 785) {
+            img.pic[r][c][0] = 0;
+            img.pic[r][c][1] = 0;
+            img.pic[r][c][2] = 255;
+            c++;
+        }
+        r++;
+    }
+    r = 127;
+    c = 700;
+    while (r < 129) {
+        c = 700;
+        while (c < 800) {
+            img.pic[r][c][0] = 128;
+            img.pic[r][c][1] = 128;
+            img.pic[r][c][2] = 128;
+            c++;
+        }
+        r++;
+    }
+    r = 175;
+    c = 710;
+    while (r < 205) {
+        c = 710;
+        while (c < 790) {
+            img.pic[r][c][0] = 128;
+            img.pic[r][c][1] = 128;
+            img.pic[r][c][2] = 128;
+            c++;
+        }
+        r++;
+    }
+    
+        cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
     while (display(img, 60)) {
+        
         // is_key_pressed: true only ONCE per key pre
         if (is_key_pressed('B')) {
+            cout << "Enter the Name of the bmp file: ";
+            cin >> bmp;
             loadbmp(img, bmp);
         }
         if (is_key_pressed('Q')) {
@@ -214,6 +313,15 @@ int main() {
                 color.r = 0;
                 color.g = 255;
                 color.b = 0;
+            }
+            if ((pos.x <= 740 and pos.x >= 710) and (pos.y <=165  and pos.y >= 135)) {
+                tint(img, 0, 255, 0);
+            }
+            if ((pos.x <= 785 and pos.x >= 755) and (pos.y <= 165 and pos.y >= 135)) {
+                tint(img, 0, 0, 255);
+            }
+            if ((pos.x <= 790 and pos.x >= 710) and (pos.y <= 205 and pos.y >= 175)) {
+                gray(img);
             }
         }
 
