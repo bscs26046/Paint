@@ -1,30 +1,157 @@
 #include "picture.h"
 #include "helper.h"
+#include "raylib.h"
 #include <iostream>
+#include<fstream>
+#include<cstdio>
 using namespace std;
-
+struct colour{
+    unsigned char r;
+    unsigned char g;
+    unsigned char b;
+};
+colour red = { 255,0,0 };
+colour color;
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
+void loadbmp(Picture& img,char arr[]) {
+    ifstream in(arr,ios::binary);
+    if (!in) {
+        cout << "File not opening";
+        return;
+    }
+    char data_header[54];
+    char padding[] = { 0,0,0 };
+    int R, C, pixel_offset;
+    int  row_padding = 0;
+    int r, c;
+    in.read(data_header, 54);
+    if (in.gcount() < 54) {
+        cout << "header could not be read" << endl;
+        return ;
+    }
+    if (data_header[0] != 'B' || data_header[1] != 'M') {
+        cout << "This is not a BMP file" << endl;
+        return ;
+    }
+    if (data_header[28] != 24) {
+        cout << "Only 24-bit BMP files are supported" << endl;
+        return ;
+    }
+    C = *((int*)&data_header[18]);;
+    R = *((int*)&data_header[22]);;
+    pixel_offset = *((int*)&data_header[10]);
+    if ((C * 3) % 4 != 0) {
+        row_padding = 4 - ((C * 3) % 4);
+    }
+    char* data;
+    data = new char[R * (3 * C + row_padding)];
+    int bytes = R * (3 * C + row_padding);
+    in.seekg(pixel_offset);
+    in.read(data, bytes);
+    bytes = in.gcount();
+    if (bytes != R * (3 * C + row_padding)) {
+        cout << "error reading pixel data complete!" << bytes << "   " << R * (3 * C + row_padding) << endl;
+        delete[] data;
+        return;
+    }
+    r = 0;
+    while(r < R) {
+        c = 0;
+         while (c < C and c<700) {
+            img.pic[R-r][c][2] = data[(r * ((3 * C) + row_padding)) + (3 * c)];
+            img.pic[R-r][c][1] = data[(r * ((3 * C) + row_padding)) + (3 * c) + 1];
+            img.pic[R-r][c][0] = data[(r * ((3 * C) + row_padding)) + (3 * c) + 2];
+            c++;
+         }
+         r++;
+    }
+    delete[] data;
+    in.close();
 
+}
 int main() {
-    img.W = 400;
-    img.H = 300;
-
+    img.W = 800;
+    img.H = 600;
+    char bmp[20];
     int y = 0;
     while (y < img.H) {
         int x = 0;
         while (x < img.W) {
-            img.pic[y][x][0] = 30;
-            img.pic[y][x][1] = 120;
-            img.pic[y][x][2] = 220;
+            img.pic[y][x][0] = 210;
+            img.pic[y][x][1] = 210;
+            img.pic[y][x][2] = 210;
             x++;
         }
         y++;
     }
-
+    int r = 10;
+    int c = 710;
+    while (r < 40) {
+        c = 710;
+        while (c < 740) {
+            img.pic[r][c][0] = 255;
+            img.pic[r][c][1] = 0;
+            img.pic[r][c][2] = 0;
+            c++;
+        }
+        r++;
+    }
+     r = 0;
+     c = 700;
+    while (r < 600) {
+        c = 700;
+        while (c < 701) {
+            img.pic[r][c][0] = 128;
+            img.pic[r][c][1] = 128;
+            img.pic[r][c][2] = 128;
+            c++;
+        }
+        r++;
+    }
+    r = 10;
+    c = 755;
+    while (r < 40) {
+        c = 755;
+        while (c < 785) {
+            img.pic[r][c][0] = 0;
+            img.pic[r][c][1] = 0;
+            img.pic[r][c][2] = 0;
+            c++;
+        }
+        r++;
+    }
+    r = 50;
+    c = 755;
+    while (r < 80) {
+        c = 755;
+        while (c < 785) {
+            img.pic[r][c][0] = 255;
+            img.pic[r][c][1] = 255;
+            img.pic[r][c][2] = 0;
+            c++;
+        }
+        r++;
+    }
+    r = 50;
+    c = 710;
+    while (r < 80) {
+        c = 710;
+        while (c < 740) {
+            img.pic[r][c][0] = 255;
+            img.pic[r][c][1] = 255;
+            img.pic[r][c][2] = 0;
+            c++;
+        }
+        r++;
+    }
     cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
-
+    cout << "Press 'B' to add a bmp file";
+    cin >> bmp;
     while (display(img, 60)) {
-        // is_key_pressed: true only ONCE per key press
+        // is_key_pressed: true only ONCE per key pre
+        if (is_key_pressed('B')) {
+            loadbmp(img, bmp);
+        }
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
         }
@@ -34,27 +161,53 @@ int main() {
             Position pos = get_mouse_pos();
             cout << "Clicked at " << pos.x << ", " << pos.y
                 << " after " << get_time() << " seconds\n";
+            if ((pos.x <= 740 and pos.x >= 710) and (pos.y <= 40 and pos.y >= 10)) {
+                color.r=255;
+                color.g=0;
+                color.b=0;
+            }
+            if ((pos.x <= 785 and pos.x >= 755) and (pos.y <= 40 and pos.y >= 10)) {
+                color.r = 0;
+                color.g = 0;
+                color.b = 0;
+            }
+            if ((pos.x <= 785 and pos.x >= 755) and (pos.y <= 80 and pos.y >= 50)) {
+                color.r = 255;
+                color.g = 255;
+                color.b = 0;
+            }
+            if ((pos.x <= 740 and pos.x >= 710) and (pos.y <= 80 and pos.y >= 50)) {
+                color.r = 0;
+                color.g = 0;
+                color.b = 255;
+            }
+            if ((pos.x <= 740 and pos.x >= 710) and (pos.y <= 120 and pos.y >= 90)) {
+                color.r = 255;
+                color.g = 165;
+                color.b = 0;
+            }
         }
 
         // is_mouse_left_down: true in EVERY frame while the button is held
         if (is_mouse_left_down()) {
             Position pos = get_mouse_pos();
-
-            // 5x5 patch (25 pixels around cursor), clamped to image bounds
-            int dy = -2;
-            while (dy <= 2) {
-                int dx = -2;
-                while (dx <= 2) {
-                    int px = pos.x + dx;
-                    int py = pos.y + dy;
-                    if (px >= 0 && px < img.W && py >= 0 && py < img.H) {
-                        img.pic[py][px][0] = 255;
-                        img.pic[py][px][1] = 255;
-                        img.pic[py][px][2] = 0;
+            if (pos.x < 700) {
+                // 5x5 patch (25 pixels around cursor), clamped to image bounds
+                int dy = -2;
+                while (dy <= 2) {
+                    int dx = -2;
+                    while (dx <= 2) {
+                        int px = pos.x + dx;
+                        int py = pos.y + dy;
+                        if (px >= 0 && px < img.W && py >= 0 && py < img.H) {
+                            img.pic[py][px][0] = color.r;
+                            img.pic[py][px][1] = color.g;
+                            img.pic[py][px][2] = color.b;
+                        }
+                        dx++;
                     }
-                    dx++;
+                    dy++;
                 }
-                dy++;
             }
         }
     }
