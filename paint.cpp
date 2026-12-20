@@ -11,6 +11,7 @@ struct colour{
     unsigned char b;
 };
 colour red = { 255,0,0 };
+colour black = { 0,0,0 };
 colour color;
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 void loadbmp(Picture& img,char arr[]) {
@@ -134,15 +135,15 @@ void reded(Picture& img) {
         r++;
     }
 }
-void border(Picture& img, int num) {
+void border(Picture& img, int num,colour color) {
     int r = 0;
     int c = 0;
     while (r < num) {
         c = 0;
         while (c < 700) {
-            img.pic[r][c][0] = 0;
-            img.pic[r][c][1] = 0;
-            img.pic[r][c][2] = 0;
+            img.pic[r][c][0] = color.r;
+            img.pic[r][c][1] = color.g;
+            img.pic[r][c][2] = color.b;
             c++;
         }
         r++;
@@ -152,9 +153,9 @@ void border(Picture& img, int num) {
     while (r < 600) {
         c = 0;
         while (c < num) {
-            img.pic[r][c][0] = 0;
-            img.pic[r][c][1] = 0;
-            img.pic[r][c][2] = 0;
+            img.pic[r][c][0] = color.r;
+            img.pic[r][c][1] = color.g;
+            img.pic[r][c][2] = color.b;
             c++;
         }
         r++;
@@ -164,9 +165,9 @@ void border(Picture& img, int num) {
     while (r < 600) {
         c = 0;
         while (c < 700) {
-            img.pic[r][c][0] = 0;
-            img.pic[r][c][1] = 0;
-            img.pic[r][c][2] = 0;
+            img.pic[r][c][0] = color.r;
+            img.pic[r][c][1] = color.g;
+            img.pic[r][c][2] = color.b;
             c++;
         }
         r++;
@@ -176,9 +177,9 @@ void border(Picture& img, int num) {
     while (r < 600) {
         c = 700 - num;
         while (c < 700) {
-            img.pic[r][c][0] = 0;
-            img.pic[r][c][1] = 0;
-            img.pic[r][c][2] = 0;
+            img.pic[r][c][0] = color.r;
+            img.pic[r][c][1] = color.g;
+            img.pic[r][c][2] = color.b;
             c++;
         }
         r++;
@@ -283,9 +284,9 @@ int main() {
         }
         r++;
     }
-    r = 135;
+    r = 145;
     c = 710;
-    while (r < 165) {
+    while (r < 175) {
         c = 710;
         while (c < 740) {
             img.pic[r][c][0] = 0;
@@ -295,9 +296,9 @@ int main() {
         }
         r++;
     }
-    r = 135;
+    r = 145;
     c = 755;
-    while (r < 165) {
+    while (r < 175) {
         c = 755;
         while (c < 785) {
             img.pic[r][c][0] = 0;
@@ -307,9 +308,9 @@ int main() {
         }
         r++;
     }
-    r = 127;
+    r = 137;
     c = 700;
-    while (r < 129) {
+    while (r < 139) {
         c = 700;
         while (c < 800) {
             img.pic[r][c][0] = 128;
@@ -319,9 +320,9 @@ int main() {
         }
         r++;
     }
-    r = 175;
+    r = 185;
     c = 710;
-    while (r < 205) {
+    while (r < 215) {
         c = 710;
         while (c < 790) {
             img.pic[r][c][0] = 128;
@@ -331,9 +332,9 @@ int main() {
         }
         r++;
     }
-    r = 215;
+    r = 225;
     c = 710;
-    while (r < 245) {
+    while (r < 255) {
         c = 710;
         while (c < 790) {
             img.pic[r][c][0] = 255;
@@ -343,12 +344,81 @@ int main() {
         }
         r++;
     }
-    
-        cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
+    r = 265;
+    c = 700;
+    while (r < 267) {
+        c = 700;
+        while (c < 800) {
+            img.pic[r][c][0] = 128;
+            img.pic[r][c][1] = 128;
+            img.pic[r][c][2] = 128;
+            c++;
+        }
+        r++;
+    }
+    r = 280;
+    c = 710;
+    while (r < 320) {
+        c = 710;
+        while (c < 750) {
+            if ((r == 280 or r == 281) or (r == 318 or r == 319) or (c == 710 or c == 711) or (c == 748 or c == 749)) {
+                img.pic[r][c][0] = 0;
+                img.pic[r][c][1] = 0;
+                img.pic[r][c][2] = 0;
+                
+            }
+            c++;
+        }
+        r++;
+    }
+    r = 285;
+    c = 715;
+    while (r <= 315) {
+        c = 715;
+        while (c <= 745) {
+            if ((r >= 285 and r<=288) or (r >= 312 and r <= 315) or (c >= 715 and c <= 718) or (c >= 742 and c <= 745)) {
+                img.pic[r][c][0] = 0;
+                img.pic[r][c][1] = 0;
+                img.pic[r][c][2] = 0;
+
+            }
+            c++;
+        }
+        r++;
+    }
+    r = 280;
+    c = 760;
+    while (r < 299) {
+        c = 760;
+        while (c < 790) {
+            img.pic[r][c][0] = 255;
+            img.pic[r][c][1] = 0;
+            img.pic[r][c][2] = 0;
+            c++;
+        }
+        r++;
+    }
+    r = 301;
+    c = 760;
+    while (r < 320) {
+        c = 760;
+        while (c < 790) {
+            img.pic[r][c][0] = 0;
+            img.pic[r][c][1] = 0;
+            img.pic[r][c][2] = 0;
+            c++;
+        }
+        r++;
+    }
+    cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
+    bool borded = false;
+    int bordernum = 5;
+    colour borderc;
     while (display(img, 60)) {
-        border(img, 2);
+        
         // is_key_pressed: true only ONCE per key pre
         if (is_key_pressed('B')) {
+            borded = false;
             cout << "Enter the Name of the bmp file: ";
             cin >> bmp;
             loadbmp(img, bmp);
@@ -392,19 +462,45 @@ int main() {
                 color.g = 255;
                 color.b = 0;
             }
-            if ((pos.x <= 740 and pos.x >= 710) and (pos.y <=165  and pos.y >= 135)) {
+            if ((pos.x <= 740 and pos.x >= 710) and (pos.y <=175  and pos.y >= 145)) {
                 tint(img, 0, 255, 0);
             }
-            if ((pos.x <= 785 and pos.x >= 755) and (pos.y <= 165 and pos.y >= 135)) {
+            if ((pos.x <= 785 and pos.x >= 755) and (pos.y <= 175 and pos.y >= 145)) {
                 tint(img, 0, 0, 255);
             }
-            if ((pos.x <= 790 and pos.x >= 710) and (pos.y <= 205 and pos.y >= 175)) {
+            if ((pos.x <= 790 and pos.x >= 710) and (pos.y <= 215 and pos.y >= 185)) {
                 gray(img);
             }
-            if ((pos.x <= 790 and pos.x >= 710) and (pos.y <= 245 and pos.y >= 215)) {
+            if ((pos.x <= 790 and pos.x >= 710) and (pos.y <= 255 and pos.y >= 225)) {
                 reded(img);
+            }if (borded == false) {
+                if ((pos.x <= 750 and pos.x >= 710) and (pos.y <= 320 and pos.y >= 280)) {
+                    borded = true;
+                    bordernum = 5;
+                    borderc = black;
+                    border(img, bordernum, borderc);
+                }
+            }
+            if (borded == true) {
+                if ((pos.x <= 790 and pos.x >= 760) and (pos.y <= 299 and pos.y >= 280)) {
+                    borderc = red;
+                    border(img, bordernum, borderc);
+                }
+            }
+            if (borded == true) {
+                if ((pos.x <= 790 and pos.x >= 760) and (pos.y <= 320 and pos.y >= 301)) {
+                    borderc = black;
+                    border(img, bordernum, borderc);
+                }
             }
         }
+        if (borded == true) {
+            if (is_key_pressed(265)) {
+                bordernum += 5;
+                border(img, bordernum,borderc);
+            }
+        }
+       
 
         // is_mouse_left_down: true in EVERY frame while the button is held
         if (is_mouse_left_down()) {
