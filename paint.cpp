@@ -118,6 +118,72 @@ void gray(Picture& img) {
     }
 
 }
+void reded(Picture& img) {
+    int r = 0;
+    int c = 0;
+    while (r < 600) {
+        c = 0;
+        while (c < 700) {
+            int g=img.pic[r][c][1];
+            int b = img.pic[r][c][2];
+            img.pic[r][c][0] = 255;
+            img.pic[r][c][1] = g/3 ;
+            img.pic[r][c][2] =b/3 ;
+            c++;
+        }
+        r++;
+    }
+}
+void border(Picture& img, int num) {
+    int r = 0;
+    int c = 0;
+    while (r < num) {
+        c = 0;
+        while (c < 700) {
+            img.pic[r][c][0] = 0;
+            img.pic[r][c][1] = 0;
+            img.pic[r][c][2] = 0;
+            c++;
+        }
+        r++;
+    }
+    r = 0;
+    c = 0;
+    while (r < 600) {
+        c = 0;
+        while (c < num) {
+            img.pic[r][c][0] = 0;
+            img.pic[r][c][1] = 0;
+            img.pic[r][c][2] = 0;
+            c++;
+        }
+        r++;
+    }
+    r = 600 - num;
+    c = 0;
+    while (r < 600) {
+        c = 0;
+        while (c < 700) {
+            img.pic[r][c][0] = 0;
+            img.pic[r][c][1] = 0;
+            img.pic[r][c][2] = 0;
+            c++;
+        }
+        r++;
+    }
+    r = 0;
+    c = 700 - num;
+    while (r < 600) {
+        c = 700 - num;
+        while (c < 700) {
+            img.pic[r][c][0] = 0;
+            img.pic[r][c][1] = 0;
+            img.pic[r][c][2] = 0;
+            c++;
+        }
+        r++;
+    }
+}
 int main() {
     img.W = 800;
     img.H = 600;
@@ -265,10 +331,22 @@ int main() {
         }
         r++;
     }
+    r = 215;
+    c = 710;
+    while (r < 245) {
+        c = 710;
+        while (c < 790) {
+            img.pic[r][c][0] = 255;
+            img.pic[r][c][1] = 0;
+            img.pic[r][c][2] = 0;
+            c++;
+        }
+        r++;
+    }
     
         cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
     while (display(img, 60)) {
-        
+        border(img, 2);
         // is_key_pressed: true only ONCE per key pre
         if (is_key_pressed('B')) {
             cout << "Enter the Name of the bmp file: ";
@@ -322,6 +400,9 @@ int main() {
             }
             if ((pos.x <= 790 and pos.x >= 710) and (pos.y <= 205 and pos.y >= 175)) {
                 gray(img);
+            }
+            if ((pos.x <= 790 and pos.x >= 710) and (pos.y <= 245 and pos.y >= 215)) {
+                reded(img);
             }
         }
 
