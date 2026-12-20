@@ -185,6 +185,35 @@ void border(Picture& img, int num,colour color) {
         r++;
     }
 }
+void mirror(Picture& img) {
+    int r = 0;
+    int c = 0;
+    int C = 700;
+    unsigned char pics[600][700][3];
+    while (r < 600) {
+        c = 0;
+        while (c < 700) {
+            pics[r][c][0] = img.pic[r][c][0];
+            pics[r][c][1] = img.pic[r][c][1];
+            pics[r][c][2] = img.pic[r][c][2];
+            c++;
+        }
+        r++;
+    }
+    r = 0;
+    c = 0;
+    while (r < 600) {
+        c = 0;
+        
+        while (c < 700) {
+            img.pic[r][c][0] = pics[r][C - c][0];
+            img.pic[r][c][1] = pics[r][C - c][1];
+            img.pic[r][c][2] = pics[r][C - c][2];
+            c++;
+        }
+        r++;
+    }
+}
 int main() {
     img.W = 800;
     img.H = 600;
@@ -422,6 +451,9 @@ int main() {
             cout << "Enter the Name of the bmp file: ";
             cin >> bmp;
             loadbmp(img, bmp);
+        }
+        if (is_key_pressed('M')) {
+            mirror(img);
         }
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
