@@ -443,6 +443,9 @@ int main() {
     bool borded = false;
     int bordernum = 5;
     colour borderc;
+    bool text = false;
+    char texts[50];
+    Position post;
     while (display(img, 60)) {
         
         // is_key_pressed: true only ONCE per key pre
@@ -451,6 +454,41 @@ int main() {
             cout << "Enter the Name of the bmp file: ";
             cin >> bmp;
             loadbmp(img, bmp);
+        }
+        if (is_key_pressed('T')) {
+            text = true;
+            cout << "Enter the text to add: ";
+            cin >> texts;
+        }
+        if (text == true and is_mouse_left_pressed()) {
+            post = get_mouse_pos();
+            if (post.x < 700 && post.x >= 0 && post.y >= 0 && post.y < 600) {
+                Image textImage = ImageText(texts, 30, BLACK);
+                int y = 0;
+                while (y < textImage.height) {
+                    int x = 0;
+                    while (x < textImage.width) {
+                        int px = post.x + x;
+                        int py = post.y + y;
+                        if (px < 700 && py < 600) {
+                            colour pixel;
+                            Color c = GetImageColor(textImage, x, y);
+                            pixel.r = c.r;
+                            pixel.g = c.g;
+                            pixel.b = c.b;
+                            if (c.a>0) {
+                                img.pic[py][px][0] = pixel.r;
+                                img.pic[py][px][1] = pixel.g;
+                                img.pic[py][px][2] = pixel.b;
+                            }
+                        }
+                        x++;
+                    }
+                    y++;
+                }
+                UnloadImage(textImage);
+            }
+            text = false;
         }
         if (is_key_pressed('M')) {
             mirror(img);
