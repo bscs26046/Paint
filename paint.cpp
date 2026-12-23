@@ -354,6 +354,78 @@ void scale(Picture& img) {
         }
     }
 }
+void horizontalstrecth(Picture& img) {
+    unsigned char pic[600][700][3];
+    int rows = 0;
+    int cols = 0;
+    while (rows < 600) {
+        cols = 0;
+        while (cols < 700) {
+            pic[rows][cols][0] = img.pic[rows][cols][0];
+            pic[rows][cols][1] = img.pic[rows][cols][1];
+            pic[rows][cols][2] = img.pic[rows][cols][2];
+            cols++;
+        }
+        rows++;
+    }
+    rows = 0;
+    cols = 0;
+    int r = 0;
+    int c = 0;
+    int numc = 1;
+    while (rows < 600) {
+        cols = 0;
+        c = 0;
+        numc = 1;
+        while (cols < 700) {
+            img.pic[rows][cols][0] = pic[rows][c][0];
+            img.pic[rows][cols][1] = pic[rows][c][1];
+            img.pic[rows][cols][2] = pic[rows][c][2];
+            cols++;
+            numc++;
+            if (numc > 2) {
+                numc = 1;
+                c++;
+            }
+        }
+        rows++;
+    }
+}
+void verticalstrecth(Picture& img) {
+    unsigned char pic[600][700][3];
+    int rows = 0;
+    int cols = 0;
+    while (rows < 600) {
+        cols = 0;
+        while (cols < 700) {
+            pic[rows][cols][0] = img.pic[rows][cols][0];
+            pic[rows][cols][1] = img.pic[rows][cols][1];
+            pic[rows][cols][2] = img.pic[rows][cols][2];
+            cols++;
+        }
+        rows++;
+    }
+    rows = 0;
+    cols = 0;
+    int r = 0;
+    int c = 0;
+    int numr = 1;
+    while (rows < 600) {
+        cols = 0;
+        while (cols < 700) {
+            img.pic[rows][cols][0] = pic[r][cols][0];
+            img.pic[rows][cols][1] = pic[r][cols][1];
+            img.pic[rows][cols][2] = pic[r][cols][2];
+            cols++;
+        }
+        rows++;
+        numr++;
+        if (numr > 2) {
+            numr = 1;
+            r++;
+        }
+    }
+}
 int main() {
     img.W = 800;
     img.H = 600;
@@ -542,6 +614,12 @@ int main() {
         }
         if (is_key_pressed('S')) {
             scale(img);
+        }
+        if (is_key_pressed('H')) {
+            horizontalstrecth(img);
+        }
+        if (is_key_pressed('V')) {
+            verticalstrecth(img);
         }
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
