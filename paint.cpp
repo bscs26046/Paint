@@ -311,6 +311,49 @@ void line(Picture& img, int rows, int cols, int lenc,int lenr, colour color) {
         rows++;
     }
 }
+void scale(Picture& img) {
+    unsigned char pic[600][700][3];
+    int rows = 0;
+    int cols = 0;
+    while (rows < 600) {
+        cols = 0;
+        while (cols < 700) {
+            pic[rows][cols][0] = img.pic[rows][cols][0];
+            pic[rows][cols][1] = img.pic[rows][cols][1];
+            pic[rows][cols][2] = img.pic[rows][cols][2];
+            cols++;
+        }
+        rows++;
+    }
+    rows = 0;
+    cols = 0;
+    int r = 0;
+    int c = 0;
+    int numc = 1;
+    int numr = 1;
+    while (rows < 600) {
+        cols = 0;
+        c = 0;
+        numc = 1;
+        while (cols < 700) {
+            img.pic[rows][cols][0] = pic[r][c][0];
+            img.pic[rows][cols][1] = pic[r][c][1];
+            img.pic[rows][cols][2] = pic[r][c][2];
+            cols++;
+            numc++;
+            if (numc > 2) {
+                numc = 1;
+                c++;
+            }
+        }
+        rows++;
+        numr++;
+        if (numr > 2) {
+            numr = 1;
+            r++;
+        }
+    }
+}
 int main() {
     img.W = 800;
     img.H = 600;
@@ -449,6 +492,7 @@ int main() {
     Position linep;
     int liner = 30;
     int linec = 2;
+    bool draw = true;
     while (display(img, 60)) {
         
         // is_key_pressed: true only ONCE per key pre
@@ -496,6 +540,9 @@ int main() {
         if (is_key_pressed('M')) {
             mirror(img);
         }
+        if (is_key_pressed('S')) {
+            scale(img);
+        }
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
         }
@@ -511,6 +558,7 @@ int main() {
                 color.b=0;
             }
             if ((pos.x <= 785 and pos.x >= 755) and (pos.y <= 40 and pos.y >= 10)) {
+                draw = true;
                 color.r = 0;
                 color.g = 0;
                 color.b = 0;
@@ -568,29 +616,35 @@ int main() {
             }
             if ((pos.x <= 750 and pos.x >= 710) and (pos.y <= 375 and pos.y >= 345)) {
                 rectrow = 30;
+                draw = false;
                 rectcol = 50;
                 rectangle = true;
             }
             if ((pos.x <= 790 and pos.x >= 760) and (pos.y <= 375 and pos.y >= 345)) {
+                draw = false;
                 radius = 30;
                 circleb = true;
             }
             if ((pos.x <= 750 and pos.x >= 710) and (pos.y <= 410 and pos.y >= 390)) {
                 lengtht = 70;
+                draw = false;
                 triangleb = true;
             }
             if ((pos.x <= 795 and pos.x >= 755) and (pos.y <= 420 and pos.y >= 390)) {
                 radius = 30;
                 arcb= true;
+                draw = false;
             }
             if ((pos.x <= 750 and pos.x >= 710) and (pos.y <= 460 and pos.y >= 430)) {
                 radius = 30;
                 arcub = true;
+                draw = false;
             }
-            if ((pos.x <= 760 and pos.x >= 790) and (pos.y <= 460 and pos.y >= 430)) {
+            if ((pos.x <= 790 and pos.x >= 760) and (pos.y <= 460 and pos.y >= 430)) {
                 liner = 30;
-                linec = 2;
+                linec = 4;
                 lineb = true;
+                draw = false;
             }
         }
         if (lineb == true) {
@@ -607,7 +661,7 @@ int main() {
         if (is_mouse_left_pressed() and lineb == true) {
             linep = get_mouse_pos();
             if ((linep.x < 700 and linep.x>0) and (linep.y >= 0 and linep.y <= 600)) {
-                line(img, linep.x, linep.y,linec ,liner, color);
+                line(img, linep.y, linep.x,linec ,liner, color);
                 lineb = false;
             }
 
@@ -712,7 +766,7 @@ int main() {
             }
            
         }
-        if (borded == true and rectangle == false and circleb == false and triangleb == false and arcb == false) {
+        if (borded == true and rectangle == false and circleb == false and triangleb == false and arcb == false and lineb==false) {
             if (is_key_pressed(265)) {
                 bordernum += 5;
                 border(img, bordernum,borderc);
@@ -721,7 +775,7 @@ int main() {
        
 
         // is_mouse_left_down: true in EVERY frame while the button is held
-        if (is_mouse_left_down() and rectangle==false and circleb==false and triangleb==false and arcb==false) {
+        if (is_mouse_left_down() and draw==true) {
             Position pos = get_mouse_pos();
             if (pos.x < 700) {
                 // 5x5 patch (25 pixels around cursor), clamped to image bounds
