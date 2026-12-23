@@ -214,6 +214,103 @@ void mirror(Picture& img) {
         r++;
     }
 }
+void button(Picture& img, int rows, int cols, int R, int C,unsigned char r, unsigned char g,unsigned char b) {
+    int colorg = cols;
+    while (rows < R) {
+        cols = colorg;
+        while(cols < C) {
+            img.pic[rows][cols][0] = r;
+            img.pic[rows][cols][1] = g;
+            img.pic[rows][cols][2] = b;
+            cols++;
+        }
+        rows++;
+    }
+}
+void circle(Picture& img, int col, int row, int radius, colour color) {
+    int y = row - radius;
+    while (y <= row + radius) {
+        int x = col - radius;
+
+        while (x <= col + radius) {
+            int distance = (x - col) * (x - col) + (y - row) * (y - row);
+            if (distance <= radius * radius) {
+                    img.pic[y][x][0] = color.r;
+                    img.pic[y][x][1] = color.g;
+                    img.pic[y][x][2] = color.b;
+                
+            }
+            x++;
+        }
+        y++;
+    }
+}
+void arc(Picture& img, int col, int row, int radius, colour color) {
+    int y = (row - radius);
+    while (y <= row) {
+        int x = col - radius;
+        while (x <= (col + radius)) {
+            int distance = (x - col) * (x - col) + (y - row) * (y - row);
+            if (distance <= radius * radius and distance >= (radius - 3) * (radius - 3)) {
+                img.pic[y][x][0] = color.r;
+                img.pic[y][x][1] = color.g;
+                img.pic[y][x][2] = color.b;
+
+            }
+            x++;
+        }
+        y++;
+    }
+}
+void arcu(Picture& img, int col, int row, int radius, colour color) {
+    int y = row ;
+    while (y <= row+radius) {
+        int x = col - radius;
+        while (x <= (col + radius)) {
+            int distance = (x - col) * (x - col) + (y - row) * (y - row);
+            if (distance <= radius * radius and distance >= (radius - 3) * (radius - 3)) {
+                img.pic[y][x][0] = color.r;
+                img.pic[y][x][1] = color.g;
+                img.pic[y][x][2] = color.b;
+
+            }
+            x++;
+        }
+        y++;
+    }
+}
+
+void triangle(Picture& img,int rows,int cols,int len,colour color) {
+    int orgl = len - 1;
+    int num = 0;
+    int y = cols;
+    int x = rows - orgl;
+    while (rows > x) {
+        cols = y + num;
+        while (cols < (y + len - num)) {
+            img.pic[rows][cols][0] = color.r;
+            img.pic[rows][cols][1] = color.g;
+            img.pic[rows][cols][2] = color.b;
+            cols++;
+        }
+        rows--;
+        num++;
+    }
+}
+void line(Picture& img, int rows, int cols, int lenc,int lenr, colour color) {
+    int col = cols;
+    int row = rows;
+    while (rows < (row + lenr)) {
+        cols = col;
+        while (cols < (col + lenc)) {
+            img.pic[rows][cols][0] = color.r;
+            img.pic[rows][cols][1] = color.g;
+            img.pic[rows][cols][2] = color.b;
+            cols++;
+        }
+        rows++;
+    }
+}
 int main() {
     img.W = 800;
     img.H = 600;
@@ -229,164 +326,21 @@ int main() {
         }
         y++;
     }
-    int r = 10;
+    button(img,10,710,40,740,255,0,0);
+    button(img, 0, 700, 600, 702, 128, 128, 128);
+    button(img,10, 755, 40, 785, 0, 0, 0);
+    button(img,50, 755, 80, 785, 255, 255, 0);
+    button(img,50, 710, 80, 740, 0, 0, 255);
+    button(img,90, 710, 120, 740, 255, 165, 0);
+    button(img,90, 755, 120, 785, 0, 255, 0);
+    button(img,145, 710, 175, 740, 0, 255, 0);
+    button(img,145, 755, 175, 785, 0, 0, 255);
+    button(img,137,700,139,800,128,128,128);
+    button(img,185, 710, 215, 790, 128, 128, 128);
+    button(img,225, 710, 255, 790, 255, 0, 0);
+    button(img,265, 700, 267, 800, 128, 128, 128);
+    int r = 280;
     int c = 710;
-    while (r < 40) {
-        c = 710;
-        while (c < 740) {
-            img.pic[r][c][0] = 255;
-            img.pic[r][c][1] = 0;
-            img.pic[r][c][2] = 0;
-            c++;
-        }
-        r++;
-    }
-     r = 0;
-     c = 700;
-    while (r < 600) {
-        c = 700;
-        while (c < 702) {
-            img.pic[r][c][0] = 128;
-            img.pic[r][c][1] = 128;
-            img.pic[r][c][2] = 128;
-            c++;
-        }
-        r++;
-    }
-    r = 10;
-    c = 755;
-    while (r < 40) {
-        c = 755;
-        while (c < 785) {
-            img.pic[r][c][0] = 0;
-            img.pic[r][c][1] = 0;
-            img.pic[r][c][2] = 0;
-            c++;
-        }
-        r++;
-    }
-    r = 50;
-    c = 755;
-    while (r < 80) {
-        c = 755;
-        while (c < 785) {
-            img.pic[r][c][0] = 255;
-            img.pic[r][c][1] = 255;
-            img.pic[r][c][2] = 0;
-            c++;
-        }
-        r++;
-    }
-    r = 50;
-    c = 710;
-    while (r < 80) {
-        c = 710;
-        while (c < 740) {
-            img.pic[r][c][0] = 0;
-            img.pic[r][c][1] = 0;
-            img.pic[r][c][2] = 255;
-            c++;
-        }
-        r++;
-    }
-    r = 90;
-    c = 710;
-    while (r < 120) {
-        c = 710;
-        while (c < 740) {
-            img.pic[r][c][0] = 255;
-            img.pic[r][c][1] = 165;
-            img.pic[r][c][2] = 0;
-            c++;
-        }
-        r++;
-    }
-    r = 90;
-    c = 755;
-    while (r < 120) {
-        c = 755;
-        while (c < 785) {
-            img.pic[r][c][0] = 0;
-            img.pic[r][c][1] = 255;
-            img.pic[r][c][2] = 0;
-            c++;
-        }
-        r++;
-    }
-    r = 145;
-    c = 710;
-    while (r < 175) {
-        c = 710;
-        while (c < 740) {
-            img.pic[r][c][0] = 0;
-            img.pic[r][c][1] = 255;
-            img.pic[r][c][2] = 0;
-            c++;
-        }
-        r++;
-    }
-    r = 145;
-    c = 755;
-    while (r < 175) {
-        c = 755;
-        while (c < 785) {
-            img.pic[r][c][0] = 0;
-            img.pic[r][c][1] = 0;
-            img.pic[r][c][2] = 255;
-            c++;
-        }
-        r++;
-    }
-    r = 137;
-    c = 700;
-    while (r < 139) {
-        c = 700;
-        while (c < 800) {
-            img.pic[r][c][0] = 128;
-            img.pic[r][c][1] = 128;
-            img.pic[r][c][2] = 128;
-            c++;
-        }
-        r++;
-    }
-    r = 185;
-    c = 710;
-    while (r < 215) {
-        c = 710;
-        while (c < 790) {
-            img.pic[r][c][0] = 128;
-            img.pic[r][c][1] = 128;
-            img.pic[r][c][2] = 128;
-            c++;
-        }
-        r++;
-    }
-    r = 225;
-    c = 710;
-    while (r < 255) {
-        c = 710;
-        while (c < 790) {
-            img.pic[r][c][0] = 255;
-            img.pic[r][c][1] = 0;
-            img.pic[r][c][2] = 0;
-            c++;
-        }
-        r++;
-    }
-    r = 265;
-    c = 700;
-    while (r < 267) {
-        c = 700;
-        while (c < 800) {
-            img.pic[r][c][0] = 128;
-            img.pic[r][c][1] = 128;
-            img.pic[r][c][2] = 128;
-            c++;
-        }
-        r++;
-    }
-    r = 280;
-    c = 710;
     while (r < 320) {
         c = 710;
         while (c < 750) {
@@ -415,30 +369,60 @@ int main() {
         }
         r++;
     }
-    r = 280;
-    c = 760;
-    while (r < 299) {
-        c = 760;
-        while (c < 790) {
-            img.pic[r][c][0] = 255;
-            img.pic[r][c][1] = 0;
-            img.pic[r][c][2] = 0;
+    button(img, 280, 760, 299, 790, 255, 0, 0);
+    button(img, 301, 760, 320, 790, 0, 0, 0);
+    button(img, 330, 700, 332, 800, 128, 128, 128);
+    button(img, 345, 710, 375, 750, 0, 0, 0);
+    circle(img, 775, 360, 15, black);
+     r = 390;
+     c = 755;
+    while (r < 420) {
+        c = 755;
+        while (c < 795) {
+            if ((r == 391 or r == 392) or (r == 418 or r == 419) or (c == 755 or c == 756) or (c == 793 or c == 794)) {
+                img.pic[r][c][0] = 0;
+                img.pic[r][c][1] = 0;
+                img.pic[r][c][2] = 0;
+
+            }
             c++;
         }
         r++;
     }
-    r = 301;
-    c = 760;
-    while (r < 320) {
-        c = 760;
-        while (c < 790) {
-            img.pic[r][c][0] = 0;
-            img.pic[r][c][1] = 0;
-            img.pic[r][c][2] = 0;
+    arc(img, 775, 410, 15, black);
+    r = 430;
+    c = 710;
+    while (r < 460) {
+        c = 710;
+        while (c < 750) {
+            if ((r == 431 or r == 430) or (r == 458 or r == 459) or (c == 710 or c == 711) or (c == 748 or c == 749)) {
+                img.pic[r][c][0] = 0;
+                img.pic[r][c][1] = 0;
+                img.pic[r][c][2] = 0;
+
+            }
             c++;
         }
         r++;
     }
+    r = 430;
+    c = 760;
+    while (r < 460) {
+        c = 760;
+        while (c < 790) {
+            if ((r == 431 or r == 430) or (r == 458 or r == 459) or (c == 760 or c == 761) or (c == 788 or c == 789)) {
+                img.pic[r][c][0] = 0;
+                img.pic[r][c][1] = 0;
+                img.pic[r][c][2] = 0;
+
+            }
+            c++;
+        }
+        r++;
+    }
+    arcu(img, 730, 437, 15, black);
+    triangle(img, 410, 710, 40, black);
+    line(img, 435, 772,03,21, black);
     cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
     bool borded = false;
     int bordernum = 5;
@@ -446,6 +430,25 @@ int main() {
     bool text = false;
     char texts[50];
     Position post;
+    Position rect;
+    bool drawing = false;
+    bool rectangle=false;
+    int rectrow = 30;
+    int rectcol = 50;
+    bool circleb = false;
+    Position circlep;
+    int radius = 30;
+    Position trianglep;
+    int lengtht = 70;
+    bool triangleb=false;
+    bool arcb = false;
+    Position arcp;
+    bool arcub = false;
+    Position arcup;
+    bool lineb = false;
+    Position linep;
+    int liner = 30;
+    int linec = 2;
     while (display(img, 60)) {
         
         // is_key_pressed: true only ONCE per key pre
@@ -498,7 +501,7 @@ int main() {
         }
 
         // is_mouse_left_pressed: true only in the one frame the button goes down
-        if (is_mouse_left_pressed()) {
+        if (is_mouse_left_pressed() and rectangle==false) {
             Position pos = get_mouse_pos();
             cout << "Clicked at " << pos.x << ", " << pos.y
                 << " after " << get_time() << " seconds\n";
@@ -563,8 +566,153 @@ int main() {
                     border(img, bordernum, borderc);
                 }
             }
+            if ((pos.x <= 750 and pos.x >= 710) and (pos.y <= 375 and pos.y >= 345)) {
+                rectrow = 30;
+                rectcol = 50;
+                rectangle = true;
+            }
+            if ((pos.x <= 790 and pos.x >= 760) and (pos.y <= 375 and pos.y >= 345)) {
+                radius = 30;
+                circleb = true;
+            }
+            if ((pos.x <= 750 and pos.x >= 710) and (pos.y <= 410 and pos.y >= 390)) {
+                lengtht = 70;
+                triangleb = true;
+            }
+            if ((pos.x <= 795 and pos.x >= 755) and (pos.y <= 420 and pos.y >= 390)) {
+                radius = 30;
+                arcb= true;
+            }
+            if ((pos.x <= 750 and pos.x >= 710) and (pos.y <= 460 and pos.y >= 430)) {
+                radius = 30;
+                arcub = true;
+            }
+            if ((pos.x <= 760 and pos.x >= 790) and (pos.y <= 460 and pos.y >= 430)) {
+                liner = 30;
+                linec = 2;
+                lineb = true;
+            }
         }
-        if (borded == true) {
+        if (lineb == true) {
+            if (is_key_pressed(265)) {
+                liner += 10;
+            }
+            if (is_key_pressed(264)) {
+                liner -= 10;
+                if (liner< 10) {
+                    rectrow = 10;
+                }
+            }
+        }
+        if (is_mouse_left_pressed() and lineb == true) {
+            linep = get_mouse_pos();
+            if ((linep.x < 700 and linep.x>0) and (linep.y >= 0 and linep.y <= 600)) {
+                line(img, linep.x, linep.y,linec ,liner, color);
+                lineb = false;
+            }
+
+        }
+        if (arcub == true) {
+            if (is_key_pressed(265)) {
+                radius += 10;
+            }
+            if (is_key_pressed(264)) {
+                radius -= 10;
+                if (radius < 10) {
+                    radius = 10;
+                }
+            }
+        }
+        if (is_mouse_left_pressed() and arcub== true) {
+            arcup = get_mouse_pos();
+            if ((arcup.x < 700 and arcup.x>0) and (arcup.y >= 0 and arcup.y <= 600)) {
+                arcu(img, arcup.x, arcup.y, radius, color);
+                arcub = false;
+            }
+
+        }
+        if (arcb == true) {
+            if (is_key_pressed(265)) {
+                radius += 10;
+            }
+            if (is_key_pressed(264)) {
+                radius -= 10;
+                if (radius < 10) {
+                    radius = 10;
+                }
+            }
+        }
+        if (is_mouse_left_pressed() and arcb == true) {
+            arcp = get_mouse_pos();
+            if ((arcp.x < 700 and arcp.x>0) and (arcp.y >= 0 and arcp.y <= 600)) {
+                arc(img,arcp.x, arcp.y, radius, color);
+                arcb = false;
+            }
+
+        }
+        if (triangleb == true) {
+            if (is_key_pressed(265)) {
+                lengtht += 10;
+            }
+            if (is_key_pressed(264)) {
+                lengtht -= 10;
+                if (lengtht < 10) {
+                    lengtht = 10;
+                }
+            }
+        }
+        if (is_mouse_left_pressed() and triangleb == true) {
+            trianglep = get_mouse_pos();
+            if ((trianglep.x < 700 and trianglep.x>0) and (trianglep.y >= 0 and trianglep.y <= 600)) {
+                triangle(img, trianglep.y, trianglep.x, lengtht, color);
+                triangleb = false;
+            }
+
+        }
+        if (circleb == true) {
+            if (is_key_pressed(265)) {
+                radius += 10;
+            }
+            if (is_key_pressed(264)) {
+                radius -=10;
+                if (radius < 10) {
+                    radius = 10;
+                }
+            }
+        }
+        if (is_mouse_left_pressed() and circleb == true) {
+            circlep= get_mouse_pos();
+            if ((circlep.x < 700 and circlep.x>0) and (circlep.y >= 0 and circlep.y <= 600)) {
+                circle(img, circlep.x, circlep.y,radius,color);
+                circleb = false;
+            }
+
+        }
+        if (rectangle == true) {
+            if (is_key_pressed(265)) {
+                rectrow += 10;
+                rectcol += 15;
+            }
+            if (is_key_pressed(264)) {
+                rectrow -= 10;
+                rectcol -= 15;
+                if (rectrow < 10) {
+                    rectrow = 10;
+                }
+                if (rectcol< 10) {
+                    rectcol = 10;
+                }
+            }
+        }
+        if (is_mouse_left_pressed() and rectangle==true) {
+            rect = get_mouse_pos();
+            if ((rect.x < 700 and rect.x>0) and (rect.y >= 0 and rect.y <= 600)) {
+                button(img, rect.y, rect.x, rect.y +rectrow, rect.x + rectcol, color.r,color.g, color.b);
+                rectangle = false;
+            }
+           
+        }
+        if (borded == true and rectangle == false and circleb == false and triangleb == false and arcb == false) {
             if (is_key_pressed(265)) {
                 bordernum += 5;
                 border(img, bordernum,borderc);
@@ -573,7 +721,7 @@ int main() {
        
 
         // is_mouse_left_down: true in EVERY frame while the button is held
-        if (is_mouse_left_down()) {
+        if (is_mouse_left_down() and rectangle==false and circleb==false and triangleb==false and arcb==false) {
             Position pos = get_mouse_pos();
             if (pos.x < 700) {
                 // 5x5 patch (25 pixels around cursor), clamped to image bounds
