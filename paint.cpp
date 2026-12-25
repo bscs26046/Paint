@@ -12,6 +12,7 @@ struct colour{
 };
 colour red = { 255,0,0 };
 colour black = { 0,0,0 };
+colour grey = { 128,128,128 };
 colour color;
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 void loadbmp(Picture& img,char arr[]) {
@@ -426,6 +427,49 @@ void verticalstrecth(Picture& img) {
         }
     }
 }
+void crop(Picture& img, int rows, int cols, int R, int C) {
+    unsigned char pic[600][700][3];
+    int colorg = cols;
+    int row = 0;
+    int col = 0;
+    while (rows < R) {
+        cols = colorg;
+        col = 0;
+        while (cols < C) {
+            pic[row][col][0] = img.pic[rows][cols][0];
+            pic[row][col][1] = img.pic[rows][cols][1];
+            pic[row][col][2] = img.pic[rows][cols][2];
+            cols++;
+            col++;
+        }
+        rows++;
+        row++;
+    }
+    rows = 0;
+    cols = 0;
+    while (rows < 600) {
+        cols = 0;
+        while (cols < 700) {
+            img.pic[rows][cols][0] = 128;
+            img.pic[rows][cols][1] = 128;
+            img.pic[rows][cols][2] = 128;
+            cols++;
+        }
+        rows++;
+    }
+    rows = 0;
+    cols = 0;
+    while (rows < row) {
+        cols = 0;
+        while (cols < col) {
+            img.pic[rows][cols][0] = pic[rows][cols][0];
+            img.pic[rows][cols][1] = pic[rows][cols][1];
+            img.pic[rows][cols][2] = pic[rows][cols][2];
+            cols++;
+        }
+        rows++;
+    }
+}
 int main() {
     img.W = 800;
     img.H = 600;
@@ -565,6 +609,12 @@ int main() {
     int liner = 30;
     int linec = 2;
     bool draw = true;
+    bool cropb=false;
+    Position end = { 0,0 };
+    Position start = { 0,0 };
+    bool startb=false;
+    bool endb=false;
+    int endx;
     while (display(img, 60)) {
         
         // is_key_pressed: true only ONCE per key pre
@@ -621,10 +671,64 @@ int main() {
         if (is_key_pressed('V')) {
             verticalstrecth(img);
         }
+        if (is_key_pressed('C')) {
+            draw = false;
+            cropb = true;
+            startb = true;
+        }
+        if (startb == true and cropb==true) {
+            if (is_key_pressed(262)) {
+                start.x += 30;
+                
+                if (start.x > 700) {
+                    start.x = 700;
+                }
+                circle(img, start.x, start.y+5, 3, grey);
+            }
+            if (is_key_pressed(264)) {
+                start.y+=30;
+                if (start.y > 600) {
+                    start.y= 600;
+                }
+                circle(img, start.x, start.y+5, 3, grey);
+            }
+            if (is_key_pressed(257)) {
+                circle(img, start.x, start.y, 3, red);
+                startb = false;
+                endb = true;
+                end = start;
+            }
+        }
+        if (endb == true and cropb == true) {
+            if (is_key_pressed(262)) {
+                end.x += 30;
+                if (end.x > 700) {
+                    end.x = 700;
+                }
+                circle(img, end.x+3, end.y-3, 3, black);
+            }
+            if (is_key_pressed(264)) {
+                end.y += 30;
+               
+                if (end.y > 600) {
+                    end.y = 600;
+                }
+                circle(img, end.x+3, end.y-3, 3, black);
+            }
+            if (is_key_pressed(32)) {
+                startb = false;
+                endb = false;
+                crop(img, start.y, start.x, end.y, end.x);
+                startb = false;
+                endb = false;
+                cropb = false;
+                draw = true;
+            }
+        }
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
         }
-
+        
         // is_mouse_left_pressed: true only in the one frame the button goes down
         if (is_mouse_left_pressed() and rectangle==false) {
             Position pos = get_mouse_pos();
