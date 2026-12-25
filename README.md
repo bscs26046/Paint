@@ -4,7 +4,7 @@
 
 **Roll Number: BSCS26046**
 
-**Deadline:** 16 December 2026
+**Deadline:** 27 December 2026
 
 ---
 
@@ -122,16 +122,56 @@ will lose these marks.
 ## My Project (fill this in)
 
 **How to use my program (controls):**
+- Press M for mirror
 
-- 
+- Press B for border: Up arrow to make the size of the border bigger
+
+- Press T for text
+
+- Press F for frame
+
+- Press S for scale
+
+- Press H for horizontal strecth
+
+- Press V for vertical strecth
+
+- Press C for crop: use the arrows to select the area for cropping
+
+- Press Q to quit
+
+- Use the arrows to change the size of the shapes
+
+- All the other features have buttons on the screen use the mouse to use them
+
 
 **Features that work:**
 
-- 
+- Border
+- frame
+- horizontal strecth
+- vertical strecth
+- scale
+- crop
+- rectangel
+- triangle
+- circle
+- upper arc
+- lower arc
+- tints
+- reded
+- gray
+- line
+- text
+  
 
 **Extra features (bonus):**
 
-- 
+- Different colours for draw feature
+- Two different colour of borders
+- Can change the color of shapes
+- Can change the size of shapes
+- CLear the screen by clicking on the dustbin button
 
 **Known problems / things that do not work:**
 
