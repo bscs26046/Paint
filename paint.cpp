@@ -452,9 +452,9 @@ void crop(Picture& img, int rows, int cols, int R, int C) {
     while (rows < 600) {
         cols = 0;
         while (cols < 700) {
-            img.pic[rows][cols][0] = 128;
-            img.pic[rows][cols][1] = 128;
-            img.pic[rows][cols][2] = 128;
+            img.pic[rows][cols][0] = 210;
+            img.pic[rows][cols][1] = 210;
+            img.pic[rows][cols][2] = 210;
             cols++;
         }
         rows++;
@@ -584,6 +584,27 @@ int main() {
     arcu(img, 730, 437, 15, black);
     triangle(img, 410, 710, 40, black);
     line(img, 435, 772,03,21, black);
+    line(img, 470, 700, 100, 2, grey);
+    r = 480;
+    c = 710;
+    while (r < 540) {
+        c = 710;
+        while (c < 750) {
+            if ((r == 481 or r == 480) or (r == 538 or r == 539) or (c == 710 or c == 711) or (c == 748 or c == 749)) {
+                img.pic[r][c][0] = 0;
+                img.pic[r][c][1] = 0;
+                img.pic[r][c][2] = 0;
+
+            }
+            c++;
+        }
+        r++;
+    }
+    button(img, 500, 715, 535, 745, 0, 0, 0);
+    line(img, 507, 723,3,20 ,grey);
+    line(img, 507, 733, 3, 20, grey);
+    line(img, 495, 718, 24,3 , black);
+    button(img, 490, 723, 495, 736, 0, 0, 0);
     cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
     bool borded = false;
     int bordernum = 5;
@@ -767,6 +788,9 @@ int main() {
                 color.r = 255;
                 color.g = 165;
                 color.b = 0;
+            }
+            if ((pos.x <= 750 and pos.x >= 710) and (pos.y <= 540 and pos.y >= 480)) {
+                button(img, 0, 0, 600, 700, 210, 210, 210);
             }
             if ((pos.x <= 785 and pos.x >= 755) and (pos.y <= 120 and pos.y >= 90)) {
                 color.r = 0;
