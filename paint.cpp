@@ -13,6 +13,8 @@ struct colour{
 colour red = { 255,0,0 };
 colour black = { 0,0,0 };
 colour grey = { 128,128,128 };
+colour brown = { 128,83,47 };
+colour skin = { 216,180,120 };
 colour color;
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 void loadbmp(Picture& img,char arr[]) {
@@ -661,6 +663,12 @@ int main() {
         }
         if (is_key_pressed('M')) {
             mirror(img);
+        }
+        if (is_key_pressed('F')) {
+            border(img,35,skin);
+            border(img, 25, brown);
+            border(img, 12, skin);
+            border(img, 8, brown);
         }
         if (is_key_pressed('S')) {
             scale(img);
